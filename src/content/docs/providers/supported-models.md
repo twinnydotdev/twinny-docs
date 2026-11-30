@@ -50,6 +50,7 @@ Notes:
 
 - A 1.5B to 7B model is the sweet spot for autocomplete: fast enough to keep up with typing, good enough to be useful. Start with `qwen2.5-coder:1.5b-base` and move up if your hardware has room. The `34b` CodeLlama does not do well at FIM.
 - `starcoder2` and `codegemma` sometimes fail to stop. Lowering `twinny.temperature` and `twinny.maxLines` helps.
+- In a [test of seven models](https://blog.twinny.dev/posts/seven-local-models-102-gaps/) with twinny 4.3.25 and Ollama 0.33.2, the Ollama downloads of some models had problems: `starcoder2:7b` often ran past the gap or got stuck, and `deepseek-coder:6.7b-base` added odd double spaces. An eighth, `codegemma:7b-code`, was left out because our copy wrote nonsense even without twinny. Other sizes, downloads or Ollama versions may behave differently, so try one on your own code first.
 - Qwen3-Coder is released only as an instruct model. It fills the hole when the FIM prompt arrives as a chat, so the `qwen3-coder` template sends it that way: written out as ChatML for a completion route (with `raw` on Ollama), as messages for LiteLLM and a Twinny gateway.
 - If a model's name does not match any family, twinny falls back to the CodeLlama format. Set the template by hand in the provider form.
 - For a model that needs its own prompt format, choose **custom-template** and edit `~/.twinny/templates/fim.hbs`; see [Prompt templates](/twinny-docs/features/templates/#the-fim-template).
