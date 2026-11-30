@@ -50,6 +50,7 @@ FIM 模板设为**自动**时，twinny 根据模型名称选择提示格式。�
 
 - 1.5B 到 7B 的模型是自动补全的最佳区间：跟得上输入速度，又足够有用。从 `qwen2.5-coder:1.5b-base` 开始，硬件有余量再往上。`34b` 的 CodeLlama 在 FIM 上表现不佳。
 - `starcoder2` 和 `codegemma` 有时不会停止。降低 `twinny.temperature` 和 `twinny.maxLines` 有帮助。
+- 我们用 twinny 4.3.25 和 Ollama 0.33.2 [测试了七个模型](https://blog.twinny.dev/posts/seven-local-models-102-gaps/)（英文），其中一些从 Ollama 下载的版本有问题：`starcoder2:7b` 经常超出填空范围或陷入重复，`deepseek-coder:6.7b-base` 会多出奇怪的双空格。另有 `codegemma:7b-code` 未计入结果，因为我们下载的这一份即使不经过 twinny 也会输出乱码。其他大小、下载版本或 Ollama 版本的表现可能不同，请先用自己的代码试一试。
 - Qwen3-Coder 只以 instruct 模型发布。FIM 提示以对话形式送达时它才会填空，所以 `qwen3-coder` 模板就这样发送：对补全路由写成 ChatML（在 Ollama 上开启 `raw`），对 LiteLLM 和 Twinny 网关则以消息形式发送。
 - 模型名称不匹配任何系列时，twinny 回退到 CodeLlama 格式。可在提供者表单中手动设置模板。
 - 需要自定义提示格式的模型，选择 **custom-template** 并编辑 `~/.twinny/templates/fim.hbs`；见[提示词模板](/twinny-docs/zh-cn/features/templates/#fim-模板)。
